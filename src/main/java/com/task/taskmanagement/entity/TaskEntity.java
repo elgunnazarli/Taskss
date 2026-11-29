@@ -64,4 +64,8 @@ public class TaskEntity {
         createdAt = LocalDateTime.now();
     }
 
+    @PreUpdate
+    public void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }

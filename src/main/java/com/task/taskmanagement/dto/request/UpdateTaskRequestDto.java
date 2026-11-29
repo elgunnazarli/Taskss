@@ -16,8 +16,6 @@ public class UpdateTaskRequestDto {
     String title;
     @NotBlank(message = "Description can not be blank")
     String description;
-    @NotNull(message = "Status can not be null")
-    TaskStatus taskStatus;
     @NotNull(message = "Priority can not be null")
     TaskPriority taskPriority;
     @Min(value = 1, message = "Weight must be least 1")
