@@ -9,6 +9,7 @@ import com.task.taskmanagement.dto.response.UserResponseDto;
 import com.task.taskmanagement.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -36,6 +37,7 @@ public class UserController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public PageResponseDto<AllUserResponseDto> getAll(
             @RequestParam(defaultValue = "0")  int pageNumber,
             @RequestParam(defaultValue = "10") int pageSize
